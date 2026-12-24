@@ -1,0 +1,52 @@
+import { useState } from "react";
+
+function copyText(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  // Fallback for pages opened without HTTPS
+  const box = document.createElement("textarea");
+  box.value = text;
+  document.body.append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  return ok ? Promise.resolve() : Promise.reject(new Error("Copy failed"));
+}
+
+export default function ShareMenu({ data, onClose }) {
+  const [message, setMessage] = useState("");
+  const text = encodeURIComponent(data.text);
+  const subject = encodeURIComponent(data.title);
+  const links = {
+    WhatsApp: `https://wa.me/?text=${text}`,
+    Telegram: `https://t.me/share/url?url=${subject}&text=${text}`,
+    Email: `mailto:?subject=${subject}&body=${text}`,
+    SMS: `sms:?body=${text}`,
+  };
+  const copy = () => copyText(data.text)
+    .then(() => setMessage("Copied. Paste it into any app."))
+    .catch((e) => setMessage(e.message));
+  const more = async () => {
+    try { await navigator.share(data); onClose(); }
+    catch (e) {
+      if (e.name !== "AbortError") setMessage("Your device’s share window didn’t open. Use another option.");
+    }
+  };
+
+  return (
+    <>
+      <div className="backdrop" onClick={onClose} />
+      <div className="sheet" role="dialog" aria-label="Share note">
+        <h3>Share “{data.title}”</h3>
+        <div className="row">
+          {Object.entries(links).map(([name, href]) => (
+            <a className="button" key={name} href={href} target="_blank" rel="noreferrer">{name}</a>
+          ))}
+          <button onClick={copy}>Copy</button>
+          {navigator.share && <button onClick={more}>More apps</button>}
+          <button className="ghost" onClick={onClose}>Close</button>
+        </div>
+        {message && <p>{message}</p>}
+      </div>
+    </>
+  );
+}
