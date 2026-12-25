@@ -12,7 +12,17 @@ const app = configured ? initializeApp({
 }) : null;
 export const auth = app && getAuth(app);
 export const db = app && getFirestore(app);
-export const login = () => signInWithPopup(auth, new GoogleAuthProvider());
+// Only one popup at a time; a second tap reuses the first
+let pending;
+export const login = () => {
+  pending = pending || signInWithPopup(auth, new GoogleAuthProvider())
+    .catch((e) => {
+      const harmless = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
+      if (!harmless.includes(e.code)) throw e;
+    })
+    .finally(() => { pending = null; });
+  return pending;
+};
 
 export const col = (name) => collection(db, "users", auth.currentUser.uid, name);
 export const newId = (name) => doc(col(name)).id;

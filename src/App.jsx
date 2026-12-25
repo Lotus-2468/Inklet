@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth, configured, login } from "./services/firebase";
+import { auth, configured } from "./services/firebase";
 import useData from "./useData";
 import { accents } from "./theme";
+import SignInButton from "./components/SignInButton";
 import Alarm from "./components/Alarm";
 import Navbar from "./components/Navbar";
 import ThemeButton from "./components/ThemeButton";
@@ -24,7 +25,7 @@ function Editor(props) {
       <h3>Back up your notes?</h3>
       <p>Signing in is only for backup, sync and reminders. It’s optional, and you can do it later in Profile.</p>
       <div className="row">
-        <button onClick={() => props.run(login)}>Sign in with Google</button>
+        <SignInButton run={props.run} />
         <button onClick={() => { localStorage.setItem("skipLogin", "yes"); setSkipped(true); }}>Skip</button>
       </div>
     </article>

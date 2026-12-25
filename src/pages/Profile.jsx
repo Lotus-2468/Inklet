@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { signOut, updateProfile } from "firebase/auth";
-import { auth, configured, login, getToken } from "../services/firebase";
+import { auth, configured, getToken } from "../services/firebase";
 import { backup, restore } from "../services/drive";
+import SignInButton from "../components/SignInButton";
 import SoundSettings from "../components/SoundSettings";
 import { accents } from "../theme";
 
@@ -58,7 +59,7 @@ export default function Profile({ user, notes, categories, save, run, look, setL
         ) : (
           <>
             <p>Sign in only if you want online backup, sync and reminders. Everything else works without it.</p>
-            <div className="row"><button disabled={!configured} onClick={() => run(login)}>Sign in with Google</button></div>
+            <div className="row"><SignInButton run={run} /></div>
             {!configured && <p>Sign-in is off until .env.local is filled in.</p>}
           </>
         )}
