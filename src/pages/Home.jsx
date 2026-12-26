@@ -107,6 +107,7 @@ export default function Home({ user, notes, categories, save, remove, move, gues
           </article>
         ))}
       </div>
+      <p className="legal"><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></p>
       {viewing && <Viewer note={viewing} onTick={tick} onClose={() => setViewId(null)} />}
       {shared && <ShareMenu data={shared} onClose={() => setShared(null)} />}
     </>

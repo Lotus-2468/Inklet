@@ -12,17 +12,18 @@ export default function SoundSettings() {
   return (
     <article>
       <h3>Reminder sound</h3>
-      <div className="row">
-        <label>Tone <select value={s.type} onChange={(e) => change({ type: e.target.value })}>
+      <div className="fields">
+        <label htmlFor="tone">Tone</label>
+        <select id="tone" value={s.type} onChange={(e) => change({ type: e.target.value })}>
           {Object.keys(sounds).map((n) => <option key={n}>{n}</option>)}
-        </select></label>
-        <label>Length <select value={s.seconds} onChange={(e) => change({ seconds: Number(e.target.value) })}>
+        </select>
+        <label htmlFor="length">Length</label>
+        <select id="length" value={s.seconds} onChange={(e) => change({ seconds: Number(e.target.value) })}>
           {[5, 15, 30, 60].map((n) => <option key={n} value={n}>{n} seconds</option>)}
-        </select></label>
-      </div>
-      <div className="row">
-        <label>Volume <input type="range" min="0.1" max="1" step="0.1" value={s.volume}
-          onChange={(e) => change({ volume: Number(e.target.value) })} /></label>
+        </select>
+        <label htmlFor="volume">Volume</label>
+        <input id="volume" type="range" min="0.1" max="1" step="0.1" value={s.volume}
+          onChange={(e) => change({ volume: Number(e.target.value) })} />
       </div>
       <div className="row">
         <button onClick={() => play(s)}>Test</button>
