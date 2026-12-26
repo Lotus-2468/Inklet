@@ -69,7 +69,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Navbar />
-      <Alarm notes={data.notes} />
+      <Alarm notes={data.notes} save={data.save} />
       <main>
         {error && <p role="alert" className="toast" onClick={() => setError("")}>{error} (tap to close)</p>}
         {user === undefined ? <p>Loading…</p> : (

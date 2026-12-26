@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getToken } from "../services/firebase";
+import { askPermission } from "../services/notify";
 import { newId } from "../useData";
 import { setReminder, deleteReminder } from "../services/calendar";
 
@@ -71,7 +72,7 @@ export default function NoteEditor({ user, notes, categories, save, run }) {
           <button onClick={() => set({ items: [...note.items, { id: crypto.randomUUID(), text: "", done: false }] })}>Add item</button>
         </>
       )}
-      <label>Remind me <input type="datetime-local" value={note.remindAt || ""} onChange={(e) => set({ remindAt: e.target.value })} /></label>
+      <label>Remind me <input type="datetime-local" value={note.remindAt || ""} onChange={(e) => { set({ remindAt: e.target.value }); askPermission(); }} /></label>
       {!user && <p>Without sign-in, the alarm only rings while Inklet is open.</p>}
       <button onClick={submit} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
     </div>

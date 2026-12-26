@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { askPermission } from "../services/notify";
 import { sounds, getSettings, saveSettings, play, stop } from "../services/sound";
 
 export default function SoundSettings() {
   const [s, setS] = useState(getSettings);
+  const [allowed, setAllowed] = useState(window.Notification?.permission || "unsupported");
   const change = (changes) => {
     const next = { ...s, ...changes };
     setS(next);
@@ -29,6 +31,11 @@ export default function SoundSettings() {
         <button onClick={() => play(s)}>Test</button>
         <button className="ghost" onClick={stop}>Stop</button>
       </div>
+      <div className="row">
+        {allowed === "granted" ? <span>✓ Notifications are on</span>
+          : <button onClick={() => askPermission().then(setAllowed)}>Turn on notifications</button>}
+      </div>
+      {allowed === "denied" && <p>Notifications are blocked. Allow them in your browser’s site settings.</p>}
       <p>This sound plays while Inklet is open. When it’s closed, your phone’s calendar app controls the sound.</p>
     </article>
   );

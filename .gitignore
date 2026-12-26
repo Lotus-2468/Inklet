@@ -22,10 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.env
 
-# Firebase cache
+# Firebase config values
+.env
+.env.local
+
+# Firebase cache and debug logs
 .firebase/
+firebase-debug.log*
 
 # Android signing keys and passwords
 *.keystore
